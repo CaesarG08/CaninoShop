@@ -35,4 +35,29 @@ public interface PedidoRepository extends JpaRepository<Pedido, Long> {
             Pageable pageable
     );
 
+    // HU20: cuenta los pedidos registrados dentro del rango de fechas.
+    @Query("SELECT COUNT(p) FROM Pedido p "
+            + "WHERE p.fechaPedido >= :fechaInicio AND p.fechaPedido < :fechaFin")
+    Long contarPedidosEntre(
+            @Param("fechaInicio") Date fechaInicio,
+            @Param("fechaFin") Date fechaFin
+    );
+
+    // HU20: suma el monto vendido dentro del rango de fechas.
+    @Query("SELECT COALESCE(SUM(p.total), 0.0) FROM Pedido p "
+            + "WHERE p.fechaPedido >= :fechaInicio AND p.fechaPedido < :fechaFin")
+    Double sumarVentasEntre(
+            @Param("fechaInicio") Date fechaInicio,
+            @Param("fechaFin") Date fechaFin
+    );
+
+    // HU20: agrupa los pedidos por estado; cada fila trae nombre del estado, cantidad y monto.
+    @Query("SELECT p.estadoPedido.nombre, COUNT(p), COALESCE(SUM(p.total), 0.0) FROM Pedido p "
+            + "WHERE p.fechaPedido >= :fechaInicio AND p.fechaPedido < :fechaFin "
+            + "GROUP BY p.estadoPedido.nombre ORDER BY p.estadoPedido.nombre")
+    List<Object[]> resumenPorEstado(
+            @Param("fechaInicio") Date fechaInicio,
+            @Param("fechaFin") Date fechaFin
+    );
+
 }

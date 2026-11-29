@@ -1,0 +1,130 @@
+<!-- Fragmento: reporte de ventas (HU20) -->
+<section th:fragment="ventas" class="pb-5">
+    <div class="bg-success text-white py-3 mb-4">
+        <div class="container">
+            <h4 class="m-0 fw-bold"><i class="fa-solid fa-chart-column me-2"></i>[[#{reporte.titulo}]]</h4>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Error cuando el rango de fechas no es válido -->
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert" th:if="${error != null}">
+            <i class="fas fa-circle-exclamation me-2"></i>
+            <span th:text="${error}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" th:aria-label="#{accion.cerrar}"></button>
+        </div>
+
+        <!-- Filtro por rango de fechas -->
+        <div class="card border-0 shadow-sm mb-4 bg-light">
+            <div class="card-body">
+                <form th:action="@{/reporte/ventas}" method="GET" class="row g-3 align-items-center">
+                    <div class="col-md-auto">
+                        <label class="fw-bold small text-muted" th:text="#{pedido.filtros}"></label>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="date" class="form-control form-control-sm" name="fechaInicio"
+                               th:value="${fechaInicio}" th:aria-label="#{pedido.fecha.inicio}"/>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="date" class="form-control form-control-sm" name="fechaFin"
+                               th:value="${fechaFin}" th:aria-label="#{pedido.fecha.fin}"/>
+                    </div>
+                    <div class="col-md-auto">
+                        <button type="submit" class="btn btn-primary btn-sm px-3">
+                            <i class="fas fa-search"></i> <span th:text="#{accion.consultar}"></span>
+                        </button>
+                        <a th:href="@{/reporte/ventas}" class="btn btn-secondary btn-sm px-2" th:text="#{accion.limpiar}"></a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div th:if="${totalPedidos != null}">
+            <!-- Indicadores generales -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card border shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="text-muted small">[[#{reporte.resumen.pedidos}]]</div>
+                            <div class="fs-2 fw-bold" th:text="${totalPedidos}"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="text-muted small">[[#{reporte.resumen.monto}]]</div>
+                            <div class="fs-2 fw-bold text-success">[[#{moneda}]][[${#numbers.formatDecimal(montoVendido, 1, 'COMMA', 2, 'POINT')}]]</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border shadow-sm h-100">
+                        <div class="card-body text-center">
+                            <div class="text-muted small">[[#{reporte.resumen.promedio}]]</div>
+                            <div class="fs-2 fw-bold">[[#{moneda}]][[${#numbers.formatDecimal(promedioPedido, 1, 'COMMA', 2, 'POINT')}]]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Ventas por estado del pedido -->
+                <div class="col-lg-6">
+                    <div class="card border shadow-sm h-100">
+                        <div class="card-header bg-light fw-bold">[[#{reporte.estado.titulo}]]</div>
+                        <div class="card-body">
+                            <div class="table-responsive" th:if="${!ventasPorEstado.empty}">
+                                <table class="table table-striped align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>[[#{pedido.columna.estado}]]</th>
+                                            <th class="text-end">[[#{reporte.estado.cantidad}]]</th>
+                                            <th class="text-end">[[#{reporte.estado.monto}]]</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="fila : ${ventasPorEstado}">
+                                            <td th:text="${fila[0]}"></td>
+                                            <td class="text-end" th:text="${fila[1]}"></td>
+                                            <td class="text-end">[[#{moneda}]][[${#numbers.formatDecimal(fila[2], 1, 'COMMA', 2, 'POINT')}]]</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="text-muted mb-0" th:if="${ventasPorEstado.empty}">[[#{reporte.vacio}]]</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Productos más vendidos -->
+                <div class="col-lg-6">
+                    <div class="card border shadow-sm h-100">
+                        <div class="card-header bg-light fw-bold">[[#{reporte.top.titulo}]]</div>
+                        <div class="card-body">
+                            <div class="table-responsive" th:if="${!productosTop.empty}">
+                                <table class="table table-striped align-middle mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>[[#{carrito.producto}]]</th>
+                                            <th class="text-end">[[#{reporte.top.unidades}]]</th>
+                                            <th class="text-end">[[#{reporte.top.ingresos}]]</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="fila : ${productosTop}">
+                                            <td th:text="${fila[0]}"></td>
+                                            <td class="text-end" th:text="${fila[1]}"></td>
+                                            <td class="text-end">[[#{moneda}]][[${#numbers.formatDecimal(fila[2], 1, 'COMMA', 2, 'POINT')}]]</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="text-muted mb-0" th:if="${productosTop.empty}">[[#{reporte.vacio}]]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
