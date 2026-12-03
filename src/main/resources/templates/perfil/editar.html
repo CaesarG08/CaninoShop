@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body class="bg-light">
+<header th:replace="~{general/fragmentos :: header}"></header>
+<main class="container my-5">
+  <div class="card shadow-sm mx-auto" style="max-width:680px">
+    <div class="card-header bg-success text-white"><h1 class="h4 mb-0">Mi perfil</h1></div>
+    <div class="card-body">
+      <div class="alert alert-success" th:if="${todoOk}" th:text="${todoOk}"></div>
+      <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+      <form th:action="@{/perfil/guardar}" th:object="${perfil}" method="post">
+        <div class="mb-3"><label class="form-label" for="nombre">Nombre</label>
+          <input class="form-control" id="nombre" type="text" th:field="*{nombre}" maxlength="100" required>
+          <div class="text-danger" th:errors="*{nombre}" th:if="${#fields.hasErrors('nombre')}"></div></div>
+        <div class="mb-3"><label class="form-label" for="apellidos">Apellidos</label>
+          <input class="form-control" id="apellidos" type="text" th:field="*{apellidos}" maxlength="150"></div>
+        <div class="mb-3"><label class="form-label" for="correo">Correo electrónico</label>
+          <input class="form-control" id="correo" type="email" th:field="*{correo}" maxlength="150" required>
+          <div class="text-danger" th:errors="*{correo}" th:if="${#fields.hasErrors('correo')}"></div>
+          <div class="form-text">Al cambiar el correo deberá iniciar sesión de nuevo.</div></div>
+        <div class="mb-3"><label class="form-label" for="telefono">Teléfono</label>
+          <input class="form-control" id="telefono" type="text" th:field="*{telefono}" maxlength="20"></div>
+        <div class="mb-3"><label class="form-label" for="direccion">Dirección de entrega</label>
+          <textarea class="form-control" id="direccion" rows="3" th:field="*{direccion}"></textarea></div>
+        <button class="btn btn-success" type="submit">Guardar cambios</button>
+        <a class="btn btn-outline-secondary" th:href="@{/}">Regresar</a>
+      </form>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body>
+</html>

@@ -41,11 +41,19 @@
             <div class="collapse navbar-collapse" id="caninoNavbar">
                 <div class="navbar-nav ms-lg-auto align-items-lg-center gap-lg-1">
                     <a class="nav-link px-lg-2" th:href="@{/}">Inicio</a>
+                    <a class="nav-link px-lg-2" th:href="@{/producto/listado}">
+                        <i class="fa-solid fa-paw me-1"></i> Productos
+                    </a>
                     <!-- Visitantes sin iniciar sesión -->
                     <a sec:authorize="isAnonymous()" class="nav-link px-lg-2"
                        th:href="@{/registro/nuevo}">Crear cuenta</a>
                     <a sec:authorize="isAnonymous()" class="nav-link px-lg-2 text-success fw-semibold"
                        th:href="@{/login}">Iniciar sesión</a>
+
+                    <a sec:authorize="isAuthenticated()" class="nav-link px-lg-2"
+                       th:href="@{/perfil}">Mi perfil</a>
+                    <a sec:authorize="hasRole('ADMIN')" class="nav-link px-lg-2"
+                       th:href="@{/usuario/listado}">Usuarios y roles</a>
 
                     <!-- Pedidos personales para cualquier usuario autenticado -->
                     <a sec:authorize="hasRole('CLIENTE')" class="nav-link px-lg-2"
