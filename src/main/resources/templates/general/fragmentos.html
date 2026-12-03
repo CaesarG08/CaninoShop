@@ -59,6 +59,10 @@
                         [[#{menu.pedidos}]]
                     </a>
 
+                    <!-- Reportes de ventas, solo para el administrador -->
+                    <a sec:authorize="hasRole('ADMIN')" class="nav-link px-lg-2"
+                       th:href="@{/reporte/ventas}">[[#{menu.reportes}]]</a>
+
                     <a sec:authorize="hasAnyRole('ADMIN','ENCARGADO')" class="nav-link px-lg-2"
                        th:href="@{/producto/administrar}">[[#{menu.productos}]]</a>
 
