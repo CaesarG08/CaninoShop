@@ -23,7 +23,7 @@ public class SecurityConfig {
                 .hasRole("ADMIN")
                 .requestMatchers("/pedido/**").hasAnyRole("ADMIN", "ENCARGADO")
                 .requestMatchers("/reporte/**").hasRole("ADMIN")
-                .requestMatchers("/carrito/**", "/mispedidos/**").hasRole("CLIENTE")
+                .requestMatchers("/carrito/**", "/mispedidos/**", "/notificaciones/**").hasRole("CLIENTE")
                 .requestMatchers("/producto/listado", "/producto/detalle/**",
                         "/producto/buscar", "/producto/destacados").permitAll()
                 .requestMatchers("/producto/**").hasRole("ADMIN")

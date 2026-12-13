@@ -53,6 +53,15 @@
                         <i class="fa-solid fa-box me-1"></i> [[#{menu.mispedidos}]]
                     </a>
 
+                    <a sec:authorize="hasRole('CLIENTE')" class="nav-link px-lg-2"
+                       th:href="@{/notificaciones}">
+                        <i class="fa-solid fa-bell me-1"></i> [[#{notificacion.titulo}]]
+                        <span class="badge rounded-pill text-bg-danger"
+                              th:if="${cantidadNotificacionesNoLeidas != null and cantidadNotificacionesNoLeidas > 0}"
+                              th:text="${cantidadNotificacionesNoLeidas}"
+                              th:aria-label="|${cantidadNotificacionesNoLeidas} notificaciones sin leer|"></span>
+                    </a>
+
                     <!-- Gestión global de pedidos, solo para administradores -->
                     <a sec:authorize="hasAnyRole('ADMIN','ENCARGADO')" class="nav-link px-lg-2"
                        th:href="@{/pedido/listado}">

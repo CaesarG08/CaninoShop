@@ -54,7 +54,9 @@ No se proporciona una cuenta preconfigurada de `ADMIN` o `ENCARGADO`.
 
 - **Visitante:** consulta el inicio y el catálogo público, busca por nombre o categoría y ve el detalle de un producto.
 - **Cliente:** además de consultar el catálogo, agrega productos al carrito, revisa y confirma la compra y consulta sus pedidos.
+- **Cliente:** recibe notificaciones cuando cambia el estado de un pedido y puede marcarlas como leídas.
 - **Administrador:** administra categorías y productos y consulta pedidos recibidos; puede cambiar el estado de un pedido.
+- **Administrador:** consulta reportes de ventas con filtros por período, resumen de pedidos e ingresos, ventas por estado y productos más vendidos.
 - **Encargado:** tiene acceso a la gestión de pedidos y a la pantalla de administración de productos. En la configuración actual, las acciones para guardar o desactivar productos están restringidas al administrador.
 
 ## Historias de usuario del Avance 2
@@ -80,9 +82,9 @@ El equipo seleccionó 10 historias para el alcance comprometido del Avance 2. La
 | HU15 | Historial de pedidos | César | Completa Avance 2. Implementada fuera de las 10 |
 | HU16 | Administración de pedidos recibidos | Cristopher | Completa Avance 2 |
 | HU17 | Actualizar estado del pedido | Cristopher | Completa Avance 2|
-| HU18 | Consulta y seguimiento de pedidos | Cristopher | No seleccionada para Avance 2 |
-| HU19 | Notificaciones de pedidos | Cristopher | No seleccionada para Avance 2 |
-| HU20 | Reportes de ventas | Cristopher | No seleccionada para Avance 2 |
+| HU18 | Consulta y seguimiento de pedidos | Cristopher | Completa Avance Final |
+| HU19 | Notificaciones de pedidos | Cristopher | Completa Avance Final |
+| HU20 | Reportes de ventas | Cristopher | Completa Avance Final |
 
 
 ## Estado del avance
