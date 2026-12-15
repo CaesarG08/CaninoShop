@@ -57,15 +57,20 @@ public class CarritoController {
         return "redirect:/carrito/listado";
     }
 
-    // HU12: cambia la cantidad de un producto.
+    // HU12: cambia la cantidad de un producto; si la cantidad baja a cero, el producto se quita.
     @PostMapping("/actualizar")
     public String actualizar(@RequestParam Integer idDetalle,
             @RequestParam Integer cantidad,
             Principal principal,
             RedirectAttributes redirectAttributes) {
         try {
-            carritoService.actualizarCantidad(principal.getName(), idDetalle, cantidad);
-            redirectAttributes.addFlashAttribute("todoOk", mensaje("carrito.actualizado"));
+            if (cantidad == 0) {
+                carritoService.eliminar(principal.getName(), idDetalle);
+                redirectAttributes.addFlashAttribute("todoOk", mensaje("carrito.eliminado"));
+            } else {
+                carritoService.actualizarCantidad(principal.getName(), idDetalle, cantidad);
+                redirectAttributes.addFlashAttribute("todoOk", mensaje("carrito.actualizado"));
+            }
         } catch (CarritoException e) {
             redirectAttributes.addFlashAttribute("error", mensaje(e));
         }

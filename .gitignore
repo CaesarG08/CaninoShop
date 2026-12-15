@@ -1,1 +1,23 @@
 /target/
+
+
+# Archivos compilados
+/target/
+
+# Configuraciones privadas
+/src/main/resources/application-local.properties
+.env
+.env.*
+!.env.example
+
+# Recursos del curso
+/RecursosLec13/
+
+# Configuracion privada de NetBeans
+/nbproject/private/
+
+# Archivos de registro
+*.log
+
+
+/application-local.properties

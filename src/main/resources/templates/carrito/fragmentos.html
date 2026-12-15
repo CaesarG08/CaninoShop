@@ -60,7 +60,7 @@
                                     <!-- Cambia la cantidad sin salir de la tabla -->
                                     <form th:action="@{/carrito/actualizar}" method="post" class="d-inline-flex gap-1 justify-content-center">
                                         <input type="hidden" name="idDetalle" th:value="${d.idDetalleCarrito}"/>
-                                        <input type="number" name="cantidad" th:value="${d.cantidad}" min="1"
+                                        <input type="number" name="cantidad" th:value="${d.cantidad}" min="0"
                                                th:max="${d.producto.stock}"
                                                class="form-control form-control-sm" style="width: 5rem;" required/>
                                         <button type="submit" class="btn btn-outline-primary btn-sm"

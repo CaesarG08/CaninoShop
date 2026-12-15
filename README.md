@@ -1,52 +1,95 @@
 # CaninoShop
 
-Tienda web de insumos caninos desarrollada con Java + Spring Boot.
+Aplicación web para la venta y administración de productos para perros.
 
 **SC-403 Desarrollo de Aplicaciones Web y Patrones**  
 Universidad Fidelitas - Tercer cuatrimestre 2026
 
----
+## Equipo y módulos
 
-## Integrantes
+| Integrante | Módulo | Rama de trabajo |
+|---|---|---|
+| César Luis Mejía González | Carrito y pedidos | `feature/carrito` |
+| Carlos Eduardo Chavarría Jiménez | Usuarios y seguridad | `feature/usuarios` |
+| Génesis Dayana Castillo Lara | Catálogo e inventario | `feature/catalogo` |
+| Cristopher Josué Murillo Granados | Gestión y seguimiento | `feature/gestion` |
 
-| Nombre | GitHub | Modulo | Rama |
-|---|---|---|---|
-| Cesar Luis Mejia Gonzalez | [@CaesarG08](https://github.com/CaesarG08) | Carrito y pedidos | `feature/carrito` |
-| Carlos Eduardo Chavarria Jimenez | [@carloschavarria80109](https://github.com/carloschavarria80109) | Usuarios y seguridad | `feature/usuarios` |
-| Genesis Dayana Castillo Lara | [@Gen1818](https://github.com/Gen1818) | Catalogo e inventario | `feature/catalogo` |
-| Cristopher Josue Murillo Granados | [@CristopherMurillo](https://github.com/CristopherMurillo) | Gestion y seguimiento | `feature/gestion` |
+## Tecnologías y organización
 
----
+- Java 21 y Spring Boot
+- Spring MVC, Spring Security y validación
+- Thymeleaf y Bootstrap 5 mediante WebJars
+- MySQL y Hibernate/JPA
+- Maven
+- Capas `controller`, `service`, `repository` y `domain`
 
-## Tecnologias
+## Requisitos
 
+- JDK 21
+- Maven instalado
+- MySQL 8 en ejecución
+
+## Instalación y ejecución
+
+1. Clona el repositorio o descarga el proyecto.
+2. En MySQL Workbench, con una cuenta administradora, ejecuta el script completo `src/main/resources/caninoshop.sql`. El script crea la base `caninoshop`, el usuario de conexión, las tablas y datos iniciales para roles, estados de pedido, categorías y productos. No crea usuarios de prueba.
+3. Revisa `src/main/resources/application.properties`. La URL, el usuario y la contraseña de conexión deben coincidir con la configuración de tu MySQL y con el usuario creado por el script. Si cambias las credenciales, actualízalas en ambos lugares.
+4. Desde la carpeta raíz del proyecto, ejecuta:
+
+   ```text
+   mvn spring-boot:run
+   ```
+
+   También puedes abrirlo como proyecto Maven en NetBeans y ejecutarlo desde allí.
 - Java 21 + Spring Boot
 - Thymeleaf + Bootstrap 5
 - MySQL / Hibernate JPA
-- Firebase Storage
 - Maven
 
----
+5. Abre [http://localhost:82](http://localhost:82). Crea una cuenta desde **Crear cuenta**; el registro público asigna el rol `CLIENTE` y guarda la contraseña cifrada.
 
-## Como ejecutar el proyecto
+No se proporciona una cuenta preconfigurada de `ADMIN` o `ENCARGADO`.
 
-Instrucciones de instalacion se agregaran en el Avance 2.
+## Funciones y acceso por rol
 
----
+- **Visitante:** consulta el inicio y el catálogo público, busca por nombre o categoría y ve el detalle de un producto.
+- **Cliente:** además de consultar el catálogo, agrega productos al carrito, revisa y confirma la compra y consulta sus pedidos.
+- **Cliente:** recibe notificaciones cuando cambia el estado de un pedido y puede marcarlas como leídas.
+- **Administrador:** administra categorías y productos y consulta pedidos recibidos; puede cambiar el estado de un pedido.
+- **Administrador:** consulta reportes de ventas con filtros por período, resumen de pedidos e ingresos, ventas por estado y productos más vendidos.
+- **Encargado:** tiene acceso a la gestión de pedidos y a la pantalla de administración de productos. En la configuración actual, las acciones para guardar o desactivar productos están restringidas al administrador.
 
-## Acuerdo de trabajo por ramas
+## Historias de usuario del Avance 2
 
-1. Cada integrante trabaja en su propia rama (`feature/modulo`).
-2. Nadie hace push directo a `main`.
-3. Para integrar cambios a `main` se crea un Pull Request.
-4. Al menos un integrante debe revisar y aprobar el PR antes del merge.
-5. Commits descriptivos: `feat: agregar carrito`, `fix: validacion de stock`, etc.
-6. Antes de crear un PR, verificar que el codigo compila correctamente.
+El equipo seleccionó 10 historias para el alcance comprometido del Avance 2. La tabla también indica funcionalidades implementadas fuera de esa selección. Una historia solo se considera completada cuando su flujo satisface los criterios de aceptación y puede demostrarse con datos persistidos en MySQL.
 
----
+| HU | Historia | Responsable | Estado |
+|---|---|---|---|
+| HU01 | Registro de clientes | Carlos | Completa Avance 2|
+| HU02 | Inicio de sesión | Carlos | Completa Avance 2 |
+| HU03 | Gestión del perfil de usuario | Carlos | No seleccionada para Avance 2 |
+| HU04 | Administración de roles de usuario | Carlos | No seleccionada para Avance 2 |
+| HU05 | Acceso a funcionalidades según rol | Carlos | Completa Avance 2. Implementada fuera de las 10 seleccionadas |
+| HU06 | Consultar catálogo de productos | Génesis | Completa Avance 2 |
+| HU07 | Buscar productos por nombre | Génesis | Completa Avance 2. Implementada fuera de las 10 seleccionadas |
+| HU08 | Productos destacados o más comprados | Génesis | No seleccionada para Avance 2 |
+| HU09 | Administración de categorías | Génesis | Completa Avance 2 |
+| HU10 | Actualización de existencias | Génesis | Completa Avance 2 |
+| HU11 | Agregar productos al carrito | César | Completa Avance 2  |
+| HU12 | Gestionar el carrito de compras | César | Completa. Implementada fuera de las 10 seleccionadas |
+| HU13 | Revisión previa del pedido | César | Completa Avance 2 |
+| HU14 | Confirmación y registro del pedido | César | Completa Avance 2 |
+| HU15 | Historial de pedidos | César | Completa Avance 2. Implementada fuera de las 10 |
+| HU16 | Administración de pedidos recibidos | Cristopher | Completa Avance 2 |
+| HU17 | Actualizar estado del pedido | Cristopher | Completa Avance 2|
+| HU18 | Consulta y seguimiento de pedidos | Cristopher | Completa Avance Final |
+| HU19 | Notificaciones de pedidos | Cristopher | Completa Avance Final |
+| HU20 | Reportes de ventas | Cristopher | Completa Avance Final |
 
-## Estado del proyecto
 
+## Estado del avance
+
+El Avance 2 se organiza alrededor de las diez historias seleccionadas arriba.
 - [x] Avance 1 - Historias de usuario y prototipo (Semana 5)
-- [ ] Avance 2 - Implementacion funcional 50% (Semana 9)
+- [x] Avance 2 - Implementacion funcional 50% (Semana 9)
 - [ ] Entrega final (Semana 15)

@@ -60,17 +60,15 @@ public class PedidoController {
     public String guardar(@ModelAttribute Pedido pedido,
             RedirectAttributes redirectAttributes) {
         try {
-            Pedido pedidoActual = pedidoService.getPedido(pedido);
-
-            if (pedidoActual == null) {
+            if (pedido.getIdPedido() == null || pedido.getEstadoPedido() == null
+                    || pedido.getEstadoPedido().getIdEstadoPedido() == null
+                    || !pedidoService.actualizarEstado(
+                            pedido.getIdPedido(), pedido.getEstadoPedido().getIdEstadoPedido())) {
                 redirectAttributes.addFlashAttribute("error",
                         messageSource.getMessage(
                                 "pedido.error.noExiste", null, Locale.getDefault()));
                 return "redirect:/pedido/listado";
             }
-
-            pedidoActual.setEstadoPedido(pedido.getEstadoPedido());
-            pedidoService.guardar(pedidoActual);
 
             redirectAttributes.addFlashAttribute("todoOk",
                     messageSource.getMessage("pedido.actualizado",
