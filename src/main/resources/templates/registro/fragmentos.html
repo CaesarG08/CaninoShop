@@ -60,13 +60,24 @@
                                       placeholder="Provincia, cantón, distrito y dirección exacta"></textarea>
                         </div>
 
+
                         <div class="mb-3">
-                            <label class="form-label">[[#{usuario.password}]]</label>
-                            <input type="password" class="form-control" th:field="*{password}"
+                            <label class="form-label">
+                                [[#{usuario.password}]]
+                            </label>
+
+                            <input type="password"
+                                   class="form-control"
+                                   th:field="*{password}"
+                                   minlength="8"
                                    required/>
-                            <small class="text-danger" th:if="${#fields.hasErrors('password')}"
-                                   th:errors="*{password}"></small>
+
+                            <small class="text-danger"
+                                   th:if="${#fields.hasErrors('password')}"
+                                   th:errors="*{password}">
+                            </small>
                         </div>
+
 
                         <button type="submit" class="btn btn-success">
                             [[#{accion.registrar}]]
@@ -89,6 +100,12 @@
             <p class="text-muted small mb-3">Ingresa con tu cuenta para continuar</p>
 
             <div class="alert alert-success" th:if="${todoOk}" th:text="${todoOk}"></div>
+
+            <div class="alert alert-danger"
+                 th:if="${errorActivacion}"
+                 th:text="${errorActivacion}">
+            </div>
+
             <div class="alert alert-danger" th:if="${param.error}">[[#{usuario.errorLogin}]]</div>
             <div class="alert alert-info" th:if="${param.logout}">[[#{usuario.sesionCerrada}]]</div>
 

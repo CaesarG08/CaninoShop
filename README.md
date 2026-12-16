@@ -117,7 +117,7 @@ El equipo seleccionó 10 historias para el alcance comprometido del Avance 2. La
 
 ## Estado del avance
 
-El Avance 2 se organiza alrededor de las diez historias seleccionadas arriba. 
+El Avance 2 se organiza alrededor de las diez historias seleccionadas arriba.
 - [x] Avance 1 - Historias de usuario y prototipo (Semana 5)
 - [x] Avance 2 - Implementacion funcional 50% (Semana 9)
 - [ ] Entrega final (Semana 15)
