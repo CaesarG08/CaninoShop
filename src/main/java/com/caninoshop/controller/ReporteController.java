@@ -1,11 +1,16 @@
 package com.caninoshop.controller;
 
+import com.caninoshop.service.ReportePdfService;
 import com.caninoshop.service.ReporteService;
 import java.time.LocalDate;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.format.annotation.DateTimeFormat;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,6 +24,7 @@ public class ReporteController {
 
     // Se comunica con la capa de servicio.
     private final ReporteService reporteService;
+    private final ReportePdfService reportePdfService;
     private final MessageSource messageSource;
 
     @GetMapping("/ventas") // Muestra el resumen de ventas del rango de fechas indicado.
@@ -46,5 +52,22 @@ public class ReporteController {
         model.addAttribute("ventasPorEstado", reporteService.getVentasPorEstado(fechaInicio, fechaFin));
         model.addAttribute("productosTop", reporteService.getProductosMasVendidos(fechaInicio, fechaFin));
         return "reporte/ventas";
+    }
+
+    @GetMapping("/ventas/pdf") // Descarga en PDF el mismo reporte que se ve en pantalla.
+    public ResponseEntity<byte[]> ventasPdf(
+            @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate fechaInicio,
+            @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate fechaFin) {
+
+        if (fechaInicio != null && fechaFin != null && fechaInicio.isAfter(fechaFin)) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        byte[] pdf = reportePdfService.generar(fechaInicio, fechaFin, LocaleContextHolder.getLocale());
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.attachment().filename("reporte-ventas.pdf").build().toString())
+                .body(pdf);
     }
 }

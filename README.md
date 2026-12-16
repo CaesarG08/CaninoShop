@@ -74,6 +74,10 @@ Si la clave o el bucket no son válidos, el producto se guarda y se muestra un a
 
 **Importante:** la clave nunca se sube al repositorio (la carpeta está en `.gitignore`). Como queda dentro de `target/`, bórrala y ejecuta `mvn clean` antes de comprimir el proyecto para entregarlo.
 
+## Reporte de ventas en PDF
+
+El administrador puede descargar el reporte de ventas, con el filtro de fechas y el idioma elegidos, desde el botón **Descargar PDF**. Se genera con [OpenPDF](https://github.com/LibrePDF/OpenPDF), una biblioteca investigada por el equipo que no se vio en clase.
+
 ## Funciones y acceso por rol
 
 - **Visitante:** consulta el inicio y el catálogo público, busca por nombre o categoría y ve el detalle de un producto.
