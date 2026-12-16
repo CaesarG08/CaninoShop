@@ -3,10 +3,10 @@ package com.caninoshop.controller;
 import java.time.LocalDate;
 import java.math.BigDecimal;
 import java.util.List;
-import java.util.Locale;
 import com.caninoshop.domain.DetallePedido;
 import com.caninoshop.domain.Pedido;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import com.caninoshop.repository.EstadoPedidoRepository;
@@ -66,17 +66,17 @@ public class PedidoController {
                             pedido.getIdPedido(), pedido.getEstadoPedido().getIdEstadoPedido())) {
                 redirectAttributes.addFlashAttribute("error",
                         messageSource.getMessage(
-                                "pedido.error.noExiste", null, Locale.getDefault()));
+                                "pedido.error.noExiste", null, LocaleContextHolder.getLocale()));
                 return "redirect:/pedido/listado";
             }
 
             redirectAttributes.addFlashAttribute("todoOk",
                     messageSource.getMessage("pedido.actualizado",
-                            new Object[]{pedido.getIdPedido()}, Locale.getDefault()));
+                            new Object[]{pedido.getIdPedido()}, LocaleContextHolder.getLocale()));
         } catch (Exception e) {
             redirectAttributes.addFlashAttribute("error",
                     messageSource.getMessage("pedido.error.actualizar",
-                            null, Locale.getDefault()));
+                            null, LocaleContextHolder.getLocale()));
         }
 
         return "redirect:/pedido/listado";

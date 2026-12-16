@@ -3,9 +3,9 @@ package com.caninoshop.controller;
 import com.caninoshop.domain.Categoria;
 import com.caninoshop.service.CategoriaService;
 import jakarta.validation.Valid;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -40,7 +40,7 @@ public class CategoriaController {
         if (bindingResult.hasErrors()) {
             redirectAttributes.addFlashAttribute("error",
                     messageSource.getMessage(
-                            "categoria.error.validacion", null, Locale.getDefault()));
+                            "categoria.error.validacion", null, LocaleContextHolder.getLocale()));
             return "redirect:/categoria/listado";
         }
 
@@ -48,7 +48,7 @@ public class CategoriaController {
             categoriaService.guardar(categoria);
             redirectAttributes.addFlashAttribute("todoOk",
                     messageSource.getMessage(
-                            "categoria.guardada", null, Locale.getDefault()));
+                            "categoria.guardada", null, LocaleContextHolder.getLocale()));
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
@@ -62,7 +62,7 @@ public class CategoriaController {
             categoriaService.desactivar(idCategoria);
             redirectAttributes.addFlashAttribute("todoOk",
                     messageSource.getMessage(
-                            "categoria.desactivada", null, Locale.getDefault()));
+                            "categoria.desactivada", null, LocaleContextHolder.getLocale()));
         } catch (IllegalArgumentException | IllegalStateException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }

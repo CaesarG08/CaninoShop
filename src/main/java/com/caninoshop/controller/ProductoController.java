@@ -4,9 +4,9 @@ import com.caninoshop.domain.Producto;
 import com.caninoshop.service.CategoriaService;
 import com.caninoshop.service.ProductoService;
 import jakarta.validation.Valid;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -94,7 +94,7 @@ public class ProductoController {
                 .orElseGet(() -> {
                     redirectAttributes.addFlashAttribute("error",
                             messageSource.getMessage(
-                                    "producto.error.noExiste", null, Locale.getDefault()));
+                                    "producto.error.noExiste", null, LocaleContextHolder.getLocale()));
                     return "redirect:/";
                 });
     }
@@ -105,7 +105,7 @@ public class ProductoController {
         if (bindingResult.hasErrors()) {
             redirectAttributes.addFlashAttribute("error",
                     messageSource.getMessage(
-                            "producto.error.validacion", null, Locale.getDefault()));
+                            "producto.error.validacion", null, LocaleContextHolder.getLocale()));
             return "redirect:/producto/administrar";
         }
 
@@ -113,7 +113,7 @@ public class ProductoController {
             productoService.guardar(producto);
             redirectAttributes.addFlashAttribute("todoOk",
                     messageSource.getMessage(
-                            "producto.guardado", null, Locale.getDefault()));
+                            "producto.guardado", null, LocaleContextHolder.getLocale()));
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
@@ -127,7 +127,7 @@ public class ProductoController {
             productoService.desactivar(idProducto);
             redirectAttributes.addFlashAttribute("todoOk",
                     messageSource.getMessage(
-                            "producto.desactivado", null, Locale.getDefault()));
+                            "producto.desactivado", null, LocaleContextHolder.getLocale()));
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
