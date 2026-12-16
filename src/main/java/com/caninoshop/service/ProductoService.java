@@ -4,11 +4,13 @@ import com.caninoshop.domain.Categoria;
 import com.caninoshop.domain.Producto;
 import com.caninoshop.repository.CategoriaRepository;
 import com.caninoshop.repository.ProductoRepository;
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @RequiredArgsConstructor
@@ -16,6 +18,7 @@ public class ProductoService {
 
     private final ProductoRepository productoRepository;
     private final CategoriaRepository categoriaRepository;
+    private final FirebaseStorageService firebaseStorageService;
 
     @Transactional(readOnly = true)
     public List<Producto> listar(boolean incluirInactivos, String busqueda,
@@ -88,6 +91,12 @@ public class ProductoService {
         producto.setNombre(nombre);
         producto.setCategoria(categoria);
         return productoRepository.save(producto);
+    }
+
+    /* Se llama después de guardar el producto, porque necesita su id */
+    public void guardarImagen(Producto producto, MultipartFile imagen) throws IOException {
+        producto.setRutaImagen(firebaseStorageService.subirImagen(imagen, producto.getIdProducto()));
+        productoRepository.save(producto);
     }
 
     @Transactional

@@ -45,7 +45,7 @@
                 <h2 class="h6 mb-0" th:unless="${producto.idProducto == null}">[[#{producto.editar}]]</h2>
             </div>
             <div class="card-body">
-                <form th:action="@{/producto/guardar}" method="post" th:object="${producto}"
+                <form th:action="@{/producto/guardar}" method="post" enctype="multipart/form-data" th:object="${producto}"
                       class="row g-3">
                     <input type="hidden" th:field="*{idProducto}"/>
                     <div class="col-md-6">
@@ -67,6 +67,11 @@
                         <label for="descripcionProducto" class="form-label">[[#{producto.descripcion}]]</label>
                         <textarea id="descripcionProducto" class="form-control" rows="2"
                                   th:field="*{descripcion}"></textarea>
+                    </div>
+                    <div class="col-12" th:if="${firebaseActivo}">
+                        <label for="archivoProducto" class="form-label">[[#{producto.imagen.archivo}]]</label>
+                        <input id="archivoProducto" type="file" name="imagenFile" class="form-control" accept="image/*"/>
+                        <div class="form-text">[[#{producto.imagen.ayuda}]]</div>
                     </div>
                     <div class="col-md-4">
                         <label for="precioProducto" class="form-label">[[#{producto.precio}]]</label>
@@ -203,7 +208,7 @@
                 <h2 class="h6 mb-0" th:unless="${producto.idProducto == null}">[[#{producto.editar}]]</h2>
             </div>
             <div class="card-body">
-                <form th:action="@{/producto/guardar}" method="post" th:object="${producto}"
+                <form th:action="@{/producto/guardar}" method="post" enctype="multipart/form-data" th:object="${producto}"
                       class="row g-3">
                     <input type="hidden" th:field="*{idProducto}"/>
                     <div class="col-md-6">
@@ -230,6 +235,11 @@
                         <label for="imagenProductoAdmin" class="form-label">[[#{producto.imagen}]]</label>
                         <input id="imagenProductoAdmin" type="url" class="form-control"
                                th:field="*{rutaImagen}" maxlength="1024"/>
+                    </div>
+                    <div class="col-md-6" th:if="${firebaseActivo}">
+                        <label for="archivoProductoAdmin" class="form-label">[[#{producto.imagen.archivo}]]</label>
+                        <input id="archivoProductoAdmin" type="file" name="imagenFile" class="form-control" accept="image/*"/>
+                        <div class="form-text">[[#{producto.imagen.ayuda}]]</div>
                     </div>
                     <div class="col-md-3">
                         <label for="precioProductoAdmin" class="form-label">[[#{producto.precio}]]</label>

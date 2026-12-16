@@ -50,6 +50,30 @@ Universidad Fidelitas - Tercer cuatrimestre 2026
 
 No se proporciona una cuenta preconfigurada de `ADMIN` o `ENCARGADO`.
 
+## Idiomas
+
+La aplicación está en español, inglés, francés y portugués. Se cambia desde el menú **Idioma** o agregando `?lang=en` (`es`, `fr`, `pt`) a la dirección.
+
+## Imágenes con Firebase Storage (opcional)
+
+Sin configurar nada, la aplicación funciona igual y la imagen de cada producto se indica con una URL. Para subir archivos:
+
+1. En la [consola de Firebase](https://console.firebase.google.com), entra al proyecto y confirma que **Storage** esté activo. Un proyecto nuevo requiere el plan Blaze (con tarjeta).
+2. En **Configuración del proyecto > Cuentas de servicio**, genera una nueva clave privada. Se descarga un archivo `.json`.
+3. Copia ese archivo en `src/main/resources/firebase/` (crea la carpeta si no existe).
+4. En `application.properties` completa estos dos valores:
+
+   ```properties
+   firebase.bucket.name=mi-proyecto.firebasestorage.app
+   firebase.json.file=el-archivo-descargado.json
+   ```
+
+5. Reinicia la aplicación. En el formulario de producto aparece **Subir imagen**.
+
+Si la clave o el bucket no son válidos, el producto se guarda y se muestra un aviso de que la imagen no se subió.
+
+**Importante:** la clave nunca se sube al repositorio (la carpeta está en `.gitignore`). Como queda dentro de `target/`, bórrala y ejecuta `mvn clean` antes de comprimir el proyecto para entregarlo.
+
 ## Funciones y acceso por rol
 
 - **Visitante:** consulta el inicio y el catálogo público, busca por nombre o categoría y ve el detalle de un producto.
