@@ -32,7 +32,7 @@ Universidad Fidelitas - Tercer cuatrimestre 2026
 ## Instalación y ejecución
 
 1. Clona el repositorio o descarga el proyecto.
-2. En MySQL Workbench, con una cuenta administradora, ejecuta el script completo `src/main/resources/caninoshop.sql`. El script crea la base `caninoshop`, el usuario de conexión, las tablas y datos iniciales para roles, estados de pedido, categorías y productos. No crea usuarios de prueba.
+2. En MySQL Workbench, con una cuenta administradora, ejecuta el script completo `src/main/resources/caninoshop.sql`. El script crea la base `caninoshop`, el usuario de conexión, las tablas y datos iniciales para roles, estados de pedido, categorías y productos. Crea además un usuario de prueba por rol.
 3. Revisa `src/main/resources/application.properties`. La URL, el usuario y la contraseña de conexión deben coincidir con la configuración de tu MySQL y con el usuario creado por el script. Si cambias las credenciales, actualízalas en ambos lugares.
 4. Desde la carpeta raíz del proyecto, ejecuta:
 
@@ -46,9 +46,28 @@ Universidad Fidelitas - Tercer cuatrimestre 2026
 - MySQL / Hibernate JPA
 - Maven
 
-5. Abre [http://localhost:82](http://localhost:82). Crea una cuenta desde **Crear cuenta**; el registro público asigna el rol `CLIENTE` y guarda la contraseña cifrada.
+5. Abre [http://localhost:82](http://localhost:82) e inicia sesión con un usuario de prueba.
 
-No se proporciona una cuenta preconfigurada de `ADMIN` o `ENCARGADO`.
+## Usuarios de prueba
+
+Los crea `caninoshop.sql`. Si ya tenías la base, vuelve a ejecutar el script completo: no borra datos.
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador | `admin@caninoshop.test` | `Canino2026!` |
+| Encargado | `encargado@caninoshop.test` | `Canino2026!` |
+| Cliente | `cliente@caninoshop.test` | `Canino2026!` |
+
+## Correo de activación
+
+Registrar una cuenta nueva desde **Crear cuenta** envía un correo para activarla, así que **sin configurar el correo no se pueden registrar cuentas**. Define estas variables de entorno antes de abrir NetBeans o ejecutar Maven (en Gmail, la contraseña es una [contraseña de aplicación](https://myaccount.google.com/apppasswords)):
+
+```text
+CANINOSHOP_MAIL_USERNAME=tu_correo@gmail.com
+CANINOSHOP_MAIL_PASSWORD=tu_contraseña_de_aplicación
+```
+
+La conexión a la base usa por defecto los datos del script. Solo si cambiaste la clave, define `CANINOSHOP_DB_USERNAME` y `CANINOSHOP_DB_PASSWORD`. Estas claves reales no se suben al repositorio.
 
 ## Idiomas
 
