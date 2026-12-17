@@ -32,7 +32,7 @@ Universidad Fidelitas - Tercer cuatrimestre 2026
 ## Instalación y ejecución
 
 1. Clona el repositorio o descarga el proyecto.
-2. En MySQL Workbench, con una cuenta administradora, ejecuta el script completo `src/main/resources/caninoshop.sql`. El script crea la base `caninoshop`, el usuario de conexión, las tablas y datos iniciales para roles, estados de pedido, categorías y productos. No crea usuarios de prueba.
+2. En MySQL Workbench, con una cuenta administradora, ejecuta el script completo `src/main/resources/caninoshop.sql`. El script crea la base `caninoshop`, el usuario de conexión, las tablas y datos iniciales para roles, estados de pedido, categorías y productos. Crea además un usuario de prueba por rol.
 3. Revisa `src/main/resources/application.properties`. La URL, el usuario y la contraseña de conexión deben coincidir con la configuración de tu MySQL y con el usuario creado por el script. Si cambias las credenciales, actualízalas en ambos lugares.
 4. Desde la carpeta raíz del proyecto, ejecuta:
 
@@ -46,9 +46,56 @@ Universidad Fidelitas - Tercer cuatrimestre 2026
 - MySQL / Hibernate JPA
 - Maven
 
-5. Abre [http://localhost:82](http://localhost:82). Crea una cuenta desde **Crear cuenta**; el registro público asigna el rol `CLIENTE` y guarda la contraseña cifrada.
+5. Abre [http://localhost:82](http://localhost:82) e inicia sesión con un usuario de prueba.
 
-No se proporciona una cuenta preconfigurada de `ADMIN` o `ENCARGADO`.
+## Usuarios de prueba
+
+Los crea `caninoshop.sql`. Si ya tenías la base, vuelve a ejecutar el script completo: no borra datos.
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador | `admin@caninoshop.test` | `Canino2026!` |
+| Encargado | `encargado@caninoshop.test` | `Canino2026!` |
+| Cliente | `cliente@caninoshop.test` | `Canino2026!` |
+
+## Correo de activación
+
+Registrar una cuenta nueva desde **Crear cuenta** envía un correo para activarla, así que **sin configurar el correo no se pueden registrar cuentas**. Define estas variables de entorno antes de abrir NetBeans o ejecutar Maven (en Gmail, la contraseña es una [contraseña de aplicación](https://myaccount.google.com/apppasswords)):
+
+```text
+CANINOSHOP_MAIL_USERNAME=tu_correo@gmail.com
+CANINOSHOP_MAIL_PASSWORD=tu_contraseña_de_aplicación
+```
+
+La conexión a la base usa por defecto los datos del script. Solo si cambiaste la clave, define `CANINOSHOP_DB_USERNAME` y `CANINOSHOP_DB_PASSWORD`. Estas claves reales no se suben al repositorio.
+
+## Idiomas
+
+La aplicación está en español, inglés, francés y portugués. Se cambia desde el menú **Idioma** o agregando `?lang=en` (`es`, `fr`, `pt`) a la dirección.
+
+## Imágenes con Firebase Storage (opcional)
+
+Sin configurar nada, la aplicación funciona igual y la imagen de cada producto se indica con una URL. Para subir archivos:
+
+1. En la [consola de Firebase](https://console.firebase.google.com), entra al proyecto y confirma que **Storage** esté activo. Un proyecto nuevo requiere el plan Blaze (con tarjeta).
+2. En **Configuración del proyecto > Cuentas de servicio**, genera una nueva clave privada. Se descarga un archivo `.json`.
+3. Copia ese archivo en `src/main/resources/firebase/` (crea la carpeta si no existe).
+4. En `application.properties` completa estos dos valores:
+
+   ```properties
+   firebase.bucket.name=mi-proyecto.firebasestorage.app
+   firebase.json.file=el-archivo-descargado.json
+   ```
+
+5. Reinicia la aplicación. En el formulario de producto aparece **Subir imagen**.
+
+Si la clave o el bucket no son válidos, el producto se guarda y se muestra un aviso de que la imagen no se subió.
+
+**Importante:** la clave nunca se sube al repositorio (la carpeta está en `.gitignore`). Como queda dentro de `target/`, bórrala y ejecuta `mvn clean` antes de comprimir el proyecto para entregarlo.
+
+## Reporte de ventas en PDF
+
+El administrador puede descargar el reporte de ventas, con el filtro de fechas y el idioma elegidos, desde el botón **Descargar PDF**. Se genera con [OpenPDF](https://github.com/LibrePDF/OpenPDF), una biblioteca investigada por el equipo que no se vio en clase.
 
 ## Funciones y acceso por rol
 
@@ -89,7 +136,7 @@ El equipo seleccionó 10 historias para el alcance comprometido del Avance 2. La
 
 ## Estado del avance
 
-El Avance 2 se organiza alrededor de las diez historias seleccionadas arriba. 
+El Avance 2 se organiza alrededor de las diez historias seleccionadas arriba.
 - [x] Avance 1 - Historias de usuario y prototipo (Semana 5)
 - [x] Avance 2 - Implementacion funcional 50% (Semana 9)
 - [ ] Entrega final (Semana 15)

@@ -10,9 +10,9 @@ import com.caninoshop.service.CompraService;
 import java.math.BigDecimal;
 import java.security.Principal;
 import java.util.List;
-import java.util.Locale;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -153,10 +153,10 @@ public class CarritoController {
     }
 
     private String mensaje(String clave) {
-        return messageSource.getMessage(clave, null, Locale.getDefault());
+        return messageSource.getMessage(clave, null, LocaleContextHolder.getLocale());
     }
 
     private String mensaje(CarritoException e) {
-        return messageSource.getMessage(e.getClave(), e.getArgumentos(), Locale.getDefault());
+        return messageSource.getMessage(e.getClave(), e.getArgumentos(), LocaleContextHolder.getLocale());
     }
 }

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{general/fragmentos :: head}"></head>
+<body class="bg-light">
+<header th:replace="~{general/fragmentos :: header}"></header>
+<main class="container my-5">
+  <h1 class="h3">Administración de roles de usuario</h1>
+  <p class="text-muted">Los cambios de permisos se aplican cuando el usuario inicia sesión nuevamente.</p>
+  <div th:if="${todoOk}" class="alert alert-success" th:text="${todoOk}"></div>
+  <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+  <div class="table-responsive">
+    <table class="table table-striped align-middle bg-white">
+      <thead class="table-success"><tr><th>Nombre</th><th>Correo electrónico</th><th>Rol actual</th><th>Estado</th><th>Cambiar rol</th></tr></thead>
+      <tbody>
+        <tr th:each="u : ${usuarios}">
+          <td th:text="${u.nombre + ' ' + (u.apellidos == null ? '' : u.apellidos)}"></td>
+          <td th:text="${u.correo}"></td><td th:text="${u.rol.rol}"></td>
+          <td th:text="${u.activo ? 'Activo' : 'Inactivo'}"></td>
+          <td>
+            <form class="d-flex gap-2" method="post" th:action="@{/usuario/asignarRol}">
+              <input type="hidden" name="idUsuario" th:value="${u.idUsuario}">
+              <select class="form-select form-select-sm" name="idRol" aria-label="Asignar rol" required>
+                <option th:each="r : ${roles}" th:if="${r.rol == 'ADMIN' or r.rol == 'CLIENTE' or r.rol == 'ENCARGADO'}"
+                        th:value="${r.idRol}" th:text="${r.rol}" th:selected="${r.idRol == u.rol.idRol}"></option>
+              </select>
+              <button type="submit" class="btn btn-success btn-sm">Guardar</button>
+            </form>
+          </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(usuarios)}"><td colspan="5">No hay usuarios registrados.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+<footer th:replace="~{general/fragmentos :: footer}"></footer>
+</body></html>

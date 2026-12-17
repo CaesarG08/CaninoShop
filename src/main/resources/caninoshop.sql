@@ -8,8 +8,7 @@
 -- varias veces: no elimina datos existentes.
 -- Crea la base "caninoshop", el usuario de la aplicacion, las tablas y
 -- los datos de referencia (roles, estados, categorias y productos).
--- NO incluye usuarios: cada quien crea su cuenta desde "Crear cuenta" en
--- la aplicacion, porque la contrasena se guarda encriptada.
+-- Incluye un usuario de prueba por rol (clave Canino2026!, guardada con BCrypt).
 -- Credenciales de DESARROLLO: cambiar antes de compartir el proyecto.
 -- =====================================================================
 CREATE DATABASE IF NOT EXISTS caninoshop
@@ -45,12 +44,18 @@ CREATE TABLE IF NOT EXISTS notificacion (id_notificacion INT NOT NULL AUTO_INCRE
 -- ---------------------------------------------------------------------
 -- Datos de referencia para levantar catalogo y pantallas
 -- ---------------------------------------------------------------------
-INSERT INTO rol (id_rol, nombre) VALUES (1,'ADMIN'), (2,'ENCARGADO'), (3,'CLIENTE');
-INSERT INTO estado_pedido (id_estado_pedido, nombre) VALUES (1,'PENDIENTE'), (2,'PREPARANDO'), (3,'ENTREGADO');
-INSERT INTO categoria (id_categoria, nombre, descripcion, activo) VALUES (1,'Alimentos','Alimentos para perros',1),(2,'Juguetes','Articulos para entretener perros',1),(3,'Paseo','Correas y accesorios de paseo',1),(4,'Higiene','Productos de higiene',1),(5,'Camas','Descanso y comodidad',1);
-INSERT INTO producto (id_producto, id_categoria, nombre, descripcion, precio, stock, estado, ruta_imagen, destacado) VALUES
+INSERT IGNORE INTO rol (id_rol, nombre) VALUES (1,'ADMIN'), (2,'ENCARGADO'), (3,'CLIENTE');
+INSERT IGNORE INTO estado_pedido (id_estado_pedido, nombre) VALUES (1,'PENDIENTE'), (2,'PREPARANDO'), (3,'ENTREGADO');
+INSERT IGNORE INTO categoria (id_categoria, nombre, descripcion, activo) VALUES (1,'Alimentos','Alimentos para perros',1),(2,'Juguetes','Articulos para entretener perros',1),(3,'Paseo','Correas y accesorios de paseo',1),(4,'Higiene','Productos de higiene',1),(5,'Camas','Descanso y comodidad',1);
+INSERT IGNORE INTO producto (id_producto, id_categoria, nombre, descripcion, precio, stock, estado, ruta_imagen, destacado) VALUES
 (1,1,'Alimento Adulto 15 kg','Alimento seco para perros adultos',28500.00,12,1,'https://placehold.co/600x400/png?text=Alimento',1),
 (2,3,'Correa resistente','Correa para paseo diario',8900.00,16,1,'https://placehold.co/600x400/png?text=Correa',1),
 (3,2,'Juguete mordedor','Juguete para perros',4500.00,25,1,'https://placehold.co/600x400/png?text=Juguete',1),
 (4,4,'Champu para perros','Producto de higiene canina',6200.00,8,1,'https://placehold.co/600x400/png?text=Higiene',0),
 (5,5,'Cama mediana','Cama para perros medianos',19900.00,6,1,'https://placehold.co/600x400/png?text=Cama',0);
+
+-- Usuarios de prueba, uno por rol. Clave de los tres: Canino2026!
+INSERT IGNORE INTO usuario (id_rol, nombre, apellidos, correo, contrasena, estado) VALUES
+(1,'Admin','Prueba','admin@caninoshop.test','$2a$10$udokCU8AiwdcqCtUP9moTO5rJYPddcdXhxK5ajr4Nr4I02CLwYQvK',1),
+(2,'Encargado','Prueba','encargado@caninoshop.test','$2a$10$sWdLrsrVxj1qAsItgwYmSejw9PPhzU.8rti8tTzPpGn9w2LuVyl9m',1),
+(3,'Cliente','Prueba','cliente@caninoshop.test','$2a$10$AhBEp8aDnlrdXHO9zqq/oONiHgjbgjT0tH63E1RahePOka1VDzed6',1);

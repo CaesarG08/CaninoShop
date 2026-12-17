@@ -2,11 +2,14 @@ package com.caninoshop.controller;
 
 import com.caninoshop.domain.Producto;
 import com.caninoshop.service.CategoriaService;
+import com.caninoshop.service.FirebaseStorageService;
 import com.caninoshop.service.ProductoService;
 import jakarta.validation.Valid;
-import java.util.Locale;
+import java.io.IOException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
+import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -17,8 +20,10 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+@Slf4j
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/producto")
@@ -27,6 +32,13 @@ public class ProductoController {
     private final ProductoService productoService;
     private final CategoriaService categoriaService;
     private final MessageSource messageSource;
+    private final FirebaseStorageService firebaseStorageService;
+
+    /* La vista muestra el campo para subir archivos solo si Firebase está configurado */
+    @ModelAttribute("firebaseActivo")
+    public boolean firebaseActivo() {
+        return firebaseStorageService.isConfigurado();
+    }
 
     @GetMapping("/administrar")
     public String administrar(@RequestParam(required = false) Integer editar, Model model) {
@@ -94,28 +106,38 @@ public class ProductoController {
                 .orElseGet(() -> {
                     redirectAttributes.addFlashAttribute("error",
                             messageSource.getMessage(
-                                    "producto.error.noExiste", null, Locale.getDefault()));
+                                    "producto.error.noExiste", null, LocaleContextHolder.getLocale()));
                     return "redirect:/";
                 });
     }
 
     @PostMapping("/guardar")
     public String guardar(@Valid @ModelAttribute("producto") Producto producto,
-            BindingResult bindingResult, RedirectAttributes redirectAttributes) {
+            BindingResult bindingResult,
+            @RequestParam(required = false) MultipartFile imagenFile,
+            RedirectAttributes redirectAttributes) {
         if (bindingResult.hasErrors()) {
             redirectAttributes.addFlashAttribute("error",
                     messageSource.getMessage(
-                            "producto.error.validacion", null, Locale.getDefault()));
+                            "producto.error.validacion", null, LocaleContextHolder.getLocale()));
             return "redirect:/producto/administrar";
         }
 
         try {
-            productoService.guardar(producto);
+            Producto guardado = productoService.guardar(producto);
             redirectAttributes.addFlashAttribute("todoOk",
                     messageSource.getMessage(
-                            "producto.guardado", null, Locale.getDefault()));
+                            "producto.guardado", null, LocaleContextHolder.getLocale()));
+            if (imagenFile != null && !imagenFile.isEmpty() && firebaseStorageService.isConfigurado()) {
+                productoService.guardarImagen(guardado, imagenFile);
+            }
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
+        } catch (IOException e) {
+            log.warn("No se pudo subir la imagen del producto {}", producto.getNombre(), e);
+            redirectAttributes.addFlashAttribute("error",
+                    messageSource.getMessage(
+                            "producto.error.imagen", null, LocaleContextHolder.getLocale()));
         }
         return "redirect:/producto/administrar";
     }
@@ -127,7 +149,7 @@ public class ProductoController {
             productoService.desactivar(idProducto);
             redirectAttributes.addFlashAttribute("todoOk",
                     messageSource.getMessage(
-                            "producto.desactivado", null, Locale.getDefault()));
+                            "producto.desactivado", null, LocaleContextHolder.getLocale()));
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }

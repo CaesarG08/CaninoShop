@@ -1,3 +1,4 @@
+
 package com.caninoshop.service;
 
 import com.caninoshop.domain.Usuario;
@@ -16,7 +17,9 @@ public class UsuarioDetailsService implements UserDetailsService {
 
     private final UsuarioRepository usuarioRepository;
 
-    public UsuarioDetailsService(UsuarioRepository usuarioRepository) {
+    public UsuarioDetailsService(
+            UsuarioRepository usuarioRepository) {
+
         this.usuarioRepository = usuarioRepository;
     }
 
@@ -25,14 +28,36 @@ public class UsuarioDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String correo)
             throws UsernameNotFoundException {
 
-        Usuario usuario = usuarioRepository.findByCorreoAndActivoTrue(correo)
-                .orElseThrow(() -> new UsernameNotFoundException("Cuenta no encontrada"));
+        if (correo == null || correo.isBlank()) {
 
-        if (usuario.getRol() == null) {
-            throw new UsernameNotFoundException("Cuenta sin rol asignado");
+            throw new UsernameNotFoundException(
+                    "Cuenta no encontrada");
         }
 
-        return new User(usuario.getCorreo(), usuario.getPassword(),
-                List.of(new SimpleGrantedAuthority("ROLE_" + usuario.getRol().getRol())));
+        // Buscar por correo sin distinguir mayúsculas
+        Usuario usuario = usuarioRepository
+                .findByCorreoIgnoreCaseAndActivoTrue(
+                        correo.trim())
+                .orElseThrow(() ->
+                        new UsernameNotFoundException(
+                                "Cuenta no encontrada"));
+
+        // Comprobar que el usuario tiene un rol
+        if (usuario.getRol() == null) {
+
+            throw new UsernameNotFoundException(
+                    "Cuenta sin rol asignado");
+        }
+
+        // Convertir el rol de MySQL en una autoridad
+        String autoridad = "ROLE_"
+                + usuario.getRol().getRol();
+
+        // Devolver los datos para Spring Security
+        return new User(
+                usuario.getCorreo(),
+                usuario.getPassword(),
+                List.of(new SimpleGrantedAuthority(autoridad))
+        );
     }
 }

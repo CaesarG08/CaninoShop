@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}"></head>
+
+    <body>
+
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <main class="container my-5">
+
+            <div class="row">
+                <div class="col-md-7 mx-auto">
+
+                    <div class="card shadow-sm">
+
+                        <div class="card-header bg-success text-white">
+                            <h4>Activación de cuenta</h4>
+                        </div>
+
+                        <div class="card-body">
+
+                            <h5>Bienvenido a CaninoShop</h5>
+
+                            <p>
+                                El enlace recibido por correo
+                                es válido.
+                            </p>
+
+                            <p>
+                                Confirme la activación para poder
+                                iniciar sesión.
+                            </p>
+
+                            <form th:action="@{/registro/activar}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="idUsuario"
+                                       th:value="${idUsuario}"/>
+
+                                <input type="hidden"
+                                       name="token"
+                                       th:value="${token}"/>
+
+                                <input type="hidden"
+                                       th:name="${_csrf.parameterName}"
+                                       th:value="${_csrf.token}"/>
+
+                                <button type="submit"
+                                        class="btn btn-success">
+                                    Activar mi cuenta
+                                </button>
+
+                                <a th:href="@{/login}"
+                                   class="btn btn-secondary">
+                                    Cancelar
+                                </a>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+
+    </body>
+</html>

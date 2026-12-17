@@ -34,6 +34,10 @@
                             <i class="fas fa-search"></i> <span th:text="#{accion.consultar}"></span>
                         </button>
                         <a th:href="@{/reporte/ventas}" class="btn btn-secondary btn-sm px-2" th:text="#{accion.limpiar}"></a>
+                        <a th:if="${totalPedidos != null}" class="btn btn-outline-success btn-sm px-2"
+                           th:href="@{/reporte/ventas/pdf(fechaInicio=${fechaInicio},fechaFin=${fechaFin})}">
+                            <i class="fas fa-file-pdf"></i> <span th:text="#{reporte.pdf}"></span>
+                        </a>
                     </div>
                 </form>
             </div>
